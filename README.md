@@ -1,15 +1,23 @@
-# Under the Ghaf 🌳💧
+# Under the Ghaf 
 
-**Water smarter. Save Liwa's groundwater.**
+**Save Al Dhafra's groundwater.**
 
-A mobile-first water-saving assistant for small family date palm farms in
-Liwa Oasis, Al Dhafra, UAE. It gives the farmer one simple daily answer:
-**"Water each palm for X minutes today."**
+A React web app water-saving assistant for small family farms in
+Al Dhafra, UAE. It gives the farmer one simple daily answer:
+**"How much to water each crop today to prevent overwatering and depleting UAE's groundwater."**
 
 Built for the **Tatweer Hackathon (Edition 2), Track 1: Environment:
 protecting Al Dhafra's water and nature.**
 
 ---
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/home.png" alt="Home screen" width="260" />
+  <img src="docs/today.png" alt="Today screen" width="260" />
+</p>
+
 
 ## The problem
 
@@ -24,33 +32,22 @@ protecting Al Dhafra's water and nature.**
   evapotranspiration method**), but it is too technical for most farmers to
   use day to day.
 
-Under the Ghaf turns that science into one number a farmer can act on.
+Under the Ghaf turns that science into one number a farmer can act on. For now the only crop it calculates for is for Mature Date palm trees.
 
 ## What this build does
 
-- **Welcome screen** with a hand-drawn ghaf tree, date palms, dunes and
-  groundwater (inline SVG).
-- **Farm setup** with a few big, touch-friendly fields: crop (date palm),
+- **Welcome screen** 
+- **Farm setup** with a few fields: crop (date palm),
   number of palms, current watering (minutes/day), and dripper flow (L/h per
   palm). Location defaults to Liwa. You can type coordinates or use "Use my
   location". **Advanced settings** (Kc and effective area) are collapsed by
   default.
-- **Today**: the hero card shows minutes per palm, litres per palm, litres
+- **Today**: shows minutes per palm, litres per palm, litres
   for the whole farm, and a comparison with the current routine.
-- **Why?** gives a plain-language reason, such as "Cooler and less windy
-  today, so your palms need less water."
-- **7 days**: minutes and litres per palm for each forecast day.
 - **Savings**: current routine vs recommended, and water saved per day,
   week and year, for one palm and for the whole farm.
-- **Ask about your palms**: a clearly marked **"Coming soon"** placeholder.
-  It does not work yet and calls no API.
-- **How it works**: the only place that explains evapotranspiration.
-- Inputs are saved in `localStorage` (wrapped in try/catch).
-- **Loading, error and offline states.** The last forecast is cached, so with
-  no connection the app still shows the remaining days with a "showing the
-  forecast from…" notice. It retries automatically when the connection
-  comes back.
-- No backend, no API keys.
+- **Ask about your palms**: a **"Coming soon"** feature!
+  It does not work yet.
 
 ## The model (FAO-56, single crop coefficient)
 
@@ -148,41 +145,14 @@ src/
 
 ## Run it locally
 
-Requires Node.js 20+.
+Requires Node.js
 
 ```bash
 npm install
 npm run dev        # open the URL it prints (http://localhost:5173)
-npm test           # run the unit tests once
-npm run lint
-npm run build      # production build in dist/
-npm run preview    # serve the production build
+
 ```
 
-To try it on your phone, run `npm run dev -- --host` and open the "Network"
-URL from a phone on the same Wi-Fi. "Use my location" needs HTTPS or
-localhost, so on a phone over plain HTTP type the coordinates instead.
+To try it on your phone, run `npx vite --host` and open the "Network"
+URL from a phone on the same Wi-Fi. 
 
-## Roadmap
-
-The code is structured so each of these slots in cleanly:
-
-- **Backend (Node.js/Express) with farmer accounts.** `waterEngine.js` has no
-  browser dependencies and can run on the server as-is.
-- **Daily WhatsApp/SMS messages** in Arabic and English from simple,
-  reliable templates. No LLM is needed for the core advice; the engine
-  provides the numbers and `explainToday()` provides the reason as keys.
-- **A working "Ask about your palms" AI chat.** `AskAboutPalms` already
-  accepts a `chat` adapter (`messages`, `send`, `busy`). Farmers will ask by
-  text or voice, and an LLM will answer using the engine's numbers and
-  published UAE date palm research.
-- **Full Arabic with right-to-left layout.** All text is in
-  `src/i18n/en.js`. Add `ar.js`, and the CSS already uses logical properties
-  (`margin-inline`, `inset-inline-end`…).
-- **"Done" replies and real savings tracking** over time.
-- **A three.js 3D scene**: a ghaf tree above ground, groundwater below, and
-  saved water raising the water level back towards its roots.
-- **More crops** (vegetables, fodder) with published UAE crop coefficients
-  from ICBA research, added through `src/lib/crops.js`.
-- A seasonal yearly estimate using historical ET0 (Open-Meteo archive API),
-  replacing the "today × 365" projection.
