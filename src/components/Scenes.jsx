@@ -49,9 +49,9 @@ export function NightSky() {
         <linearGradient id="ns-sky" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#060a1c" />
           <stop offset="0.45" stopColor="#10173a" />
-          <stop offset="0.72" stopColor="#2a2448" />
-          <stop offset="0.86" stopColor="#6a4552" />
-          <stop offset="0.95" stopColor="#c98b6c" />
+          <stop offset="0.66" stopColor="#241f42" />
+          <stop offset="0.77" stopColor="#4a3346" />
+          <stop offset="0.86" stopColor="#8f5f55" />
         </linearGradient>
         <radialGradient id="ns-milky" cx="0.5" cy="0.5" r="0.5">
           <stop offset="0" stopColor="#c9b7e6" stopOpacity="0.28" />
@@ -102,10 +102,12 @@ export function NightSky() {
       </g>
 
       {/* dunes */}
-      <path d="M0 700 Q 90 660 190 690 T 400 672 V 800 H 0 Z" fill="#3a2633" />
-      <path d="M0 700 Q 90 660 190 690 T 400 672" stroke="url(#ns-dune-rim)" strokeWidth="1.2" fill="none" />
-      <path d="M0 742 Q 130 708 260 738 T 400 728 V 800 H 0 Z" fill="#241826" />
-      <path d="M0 742 Q 130 708 260 738 T 400 728" stroke="url(#ns-dune-rim)" strokeWidth="1" fill="none" opacity="0.6" />
+      <path d="M0 660 Q 90 614 190 648 T 400 628 V 800 H 0 Z" fill="#2e1f2c" />
+      <path d="M0 660 Q 90 614 190 648 T 400 628" stroke="url(#ns-dune-rim)" strokeWidth="1.1" fill="none" opacity="0.6" />
+      <path d="M0 706 Q 130 664 260 696 T 400 684 V 800 H 0 Z" fill="#221722" />
+      <path d="M0 706 Q 130 664 260 696 T 400 684" stroke="url(#ns-dune-rim)" strokeWidth="0.9" fill="none" opacity="0.45" />
+      <path d="M0 752 Q 110 726 220 746 T 400 736 V 800 H 0 Z" fill="#170f19" />
+      <path d="M0 752 Q 110 726 220 746 T 400 736" stroke="url(#ns-dune-rim)" strokeWidth="0.8" fill="none" opacity="0.3" />
     </svg>
   )
 }

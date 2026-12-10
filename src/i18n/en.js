@@ -9,9 +9,9 @@ const en = {
 
   home: {
     intro:
-      'One simple answer every day: how long to water your date palms, based on the weather in Al Dhafra.',
-    getStarted: 'Get started',
-    continue: 'See today’s watering',
+      'One simple answer every day: how much to water your farm, based on the weather in Al Dhafra.',
+    getStarted: 'Start now',
+    continue: 'Start now',
   },
 
   nav: {

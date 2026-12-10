@@ -439,9 +439,23 @@ button:disabled {
 }
 
 .home-intro {
+  margin-top: 20px;
   color: var(--ink-soft);
   font-weight: 600;
   max-width: 30rem;
+}
+
+.home .bottom-bar {
+  /* lift the button and let the dunes show behind it */
+  padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  background: none;
+  justify-items: center;
+}
+
+.home .bottom-bar .btn {
+  width: min(82%, 320px);
+  min-height: 58px;
+  font-size: 1.15rem;
 }
 
 .home-points {
