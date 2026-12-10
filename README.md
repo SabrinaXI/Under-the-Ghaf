@@ -15,6 +15,7 @@ protecting Al Dhafra's water and nature.**
 
 <p align="center">
   <img src="docs/home.jpeg" alt="Home screen" width="260" />
+  &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
   <img src="docs/today.jpeg" alt="Today screen" width="260" />
 </p>
 
