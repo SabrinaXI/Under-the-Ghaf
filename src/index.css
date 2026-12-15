@@ -223,6 +223,24 @@ button:disabled {
   font-size: 0.95rem;
 }
 
+.chip-btn.selected {
+  border-color: var(--leaf-strong);
+  background: rgba(74, 222, 128, 0.12);
+  color: var(--leaf);
+}
+
+.quick-flow {
+  margin-top: -6px;
+}
+
+.total-flow {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--ink);
+  font-weight: 800;
+}
+
 /* ---------- icons ---------- */
 
 .icon {

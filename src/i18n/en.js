@@ -30,9 +30,12 @@ const en = {
     palms: 'Number of palms',
     currentMinutes: 'How long you water now',
     currentMinutesHint: 'Minutes per day, for each palm',
-    flow: 'Water flow per palm',
-    flowHint:
-      'Litres per hour reaching one palm. Add up all its drippers, e.g. 4 drippers × 25 L/h = 100 L/h',
+    drippers: 'Drippers per palm',
+    drippersHint: 'Count the drippers or bubblers around one palm.',
+    dripperFlow: 'Flow of each dripper',
+    dripperFlowHint:
+      'The flow is printed on the dripper, usually on its side or top, e.g. "8 L/h" or just "8". Common sizes are 2, 4 and 8 L/h.',
+    totalFlow: 'Total for each palm: {count} × {each} L/h = {total} L/h',
     minutes: 'min',
     lph: 'L/h',
     location: 'Farm location',

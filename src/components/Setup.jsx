@@ -1,9 +1,12 @@
 import { useState } from 'react'
-import { t } from '../i18n/index.js'
+import { formatNumber, t } from '../i18n/index.js'
 import { CROPS, getCrop } from '../lib/crops.js'
 import { LIWA } from '../lib/forecast.js'
 import NumberField from './NumberField.jsx'
 import { PinIcon } from './Illustrations.jsx'
+
+/** Common dripper sizes, offered as quick buttons. */
+const COMMON_DRIPPER_LPH = [2, 4, 8]
 
 /** Strings in the form, numbers in settings. */
 function toForm(s) {
@@ -11,7 +14,8 @@ function toForm(s) {
     cropId: s.cropId,
     palms: String(s.palms),
     currentMinutes: String(s.currentMinutes),
-    flowLph: String(s.flowLph),
+    drippersPerPalm: String(s.drippersPerPalm),
+    dripperLph: String(s.dripperLph),
     kc: String(s.kc),
     areaM2: String(s.areaM2),
     lat: String(s.location.lat),
@@ -29,7 +33,9 @@ function validate(f) {
   const palms = Number(f.palms)
   if (!Number.isInteger(palms) || palms < 1) errors.palms = t('setup.mustBeWhole')
   pos('currentMinutes')
-  pos('flowLph')
+  const drippers = Number(f.drippersPerPalm)
+  if (!Number.isInteger(drippers) || drippers < 1) errors.drippersPerPalm = t('setup.mustBeWhole')
+  pos('dripperLph')
   pos('kc')
   pos('areaM2')
   const lat = Number(f.lat)
@@ -92,7 +98,8 @@ export default function Setup({ settings, onSave }) {
       cropId: form.cropId,
       palms: Number(form.palms),
       currentMinutes: Number(form.currentMinutes),
-      flowLph: Number(form.flowLph),
+      drippersPerPalm: Number(form.drippersPerPalm),
+      dripperLph: Number(form.dripperLph),
       kc: Number(form.kc),
       areaM2: Number(form.areaM2),
       location: { lat, lon, isLiwa: form.isLiwa && lat === LIWA.lat && lon === LIWA.lon },
@@ -100,6 +107,12 @@ export default function Setup({ settings, onSave }) {
   }
 
   const hasErrors = Object.keys(errors).length > 0
+  const count = Number(form.drippersPerPalm)
+  const each = Number(form.dripperLph)
+  const totalFlow =
+    Number.isInteger(count) && count >= 1 && Number.isFinite(each) && each > 0 && form.dripperLph.trim() !== ''
+      ? count * each
+      : null
 
   return (
     <form className="screen setup" onSubmit={submit} noValidate>
@@ -145,15 +158,46 @@ export default function Setup({ settings, onSave }) {
             error={errors.currentMinutes}
           />
           <NumberField
-            label={t('setup.flow')}
-            hint={t('setup.flowHint')}
-            value={form.flowLph}
-            onChange={set('flowLph')}
-            unit={t('setup.lph')}
-            step={5}
-            decimal
-            error={errors.flowLph}
+            label={t('setup.drippers')}
+            hint={t('setup.drippersHint')}
+            value={form.drippersPerPalm}
+            onChange={set('drippersPerPalm')}
+            step={1}
+            min={1}
+            error={errors.drippersPerPalm}
           />
+          <NumberField
+            label={t('setup.dripperFlow')}
+            hint={t('setup.dripperFlowHint')}
+            value={form.dripperLph}
+            onChange={set('dripperLph')}
+            unit={t('setup.lph')}
+            step={1}
+            decimal
+            error={errors.dripperLph}
+          />
+          <div className="choice-row quick-flow" role="group" aria-label={t('setup.dripperFlow')}>
+            {COMMON_DRIPPER_LPH.map((lph) => (
+              <button
+                key={lph}
+                type="button"
+                className={`chip-btn${Number(form.dripperLph) === lph ? ' selected' : ''}`}
+                aria-pressed={Number(form.dripperLph) === lph}
+                onClick={() => set('dripperLph')(String(lph))}
+              >
+                {formatNumber(lph)} {t('setup.lph')}
+              </button>
+            ))}
+          </div>
+          {totalFlow !== null && (
+            <p className="total-flow">
+              {t('setup.totalFlow', {
+                count: formatNumber(Number(form.drippersPerPalm)),
+                each: formatNumber(Number(form.dripperLph), 2),
+                total: formatNumber(totalFlow, 1),
+              })}
+            </p>
+          )}
         </section>
 
         <section className="card">

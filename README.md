@@ -33,14 +33,15 @@ protecting Al Dhafra's water and nature.**
   evapotranspiration method**), but it is too technical for most farmers to
   use day to day.
 
-Under the Ghaf turns that science into one number a farmer can act on. For now the only crop it calculates for is for Mature Date palm trees.
+Under the Ghaf turns that science into one number a farmer can act on. The only crop it supports so far is mature date palms.
 
 ## What this build does
 
 - **Welcome screen** 
 - **Farm setup** with a few fields: crop (date palm),
-  number of palms, current watering (minutes/day), and dripper flow (L/h per
-  palm). Location defaults to Liwa. You can type coordinates or use "Use my
+  number of palms, current watering (minutes/day), drippers per palm, and the
+  flow of each dripper (L/h, printed on the dripper; quick buttons for 2, 4
+  and 8). The app multiplies them to get the total flow per palm. Location defaults to Liwa. You can type coordinates or use "Use my
   location". **Advanced settings** (Kc and effective area) are collapsed by
   default.
 - **Today**: shows minutes per palm, litres per palm, litres
@@ -57,7 +58,7 @@ Under the Ghaf turns that science into one number a farmer can act on. For now t
 | ET0 | Reference evapotranspiration (mm/day): how much water the weather "pulls" from a reference grass surface | Open-Meteo forecast |
 | Kc | Crop coefficient: how a date palm compares with the reference | FAO-56 |
 | area | Effective area per palm (m²) | assumption, see below |
-| flow | Water delivered to one palm (L/hour) | farmer input |
+| flow | Water delivered to one palm (L/hour) = drippers per palm × flow of each | farmer input |
 
 ```
 litres per palm per day  = ET0 × Kc × area        (1 mm over 1 m² = 1 litre)
@@ -83,8 +84,8 @@ All calculation logic is in [`src/lib/waterEngine.js`](src/lib/waterEngine.js)
 
   This matches the researched range of ~50 to ~150 L/day. A unit test
   guards it.
-- **Example routine:** 165 min at 100 L/h = 275 L/day per palm, the common
-  flat practice. Farmers replace it with their own numbers.
+- **Example routine:** 12 drippers × 8 L/h = 96 L/h, run for 170 min =
+  272 L/day per palm, close to the common flat practice of about 275 L. Farmers replace it with their own numbers.
 
 ### Data source
 
