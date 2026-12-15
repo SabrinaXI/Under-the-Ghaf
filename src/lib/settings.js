@@ -2,17 +2,17 @@ import { DEFAULT_CROP_ID, getCrop } from './crops.js'
 import { LIWA } from './forecast.js'
 
 /**
- * Default farm settings, an example only: 4 drippers × 8 L/h = 32 L/h per palm,
- * run for 160 min = about 85 L per palm per day. Farmers replace these with
+ * Default farm settings, an example only: 8 drippers × 8 L/h = 64 L/h per palm,
+ * run for 170 min = about 181 L per palm per day. Farmers replace these with
  * their own numbers.
  */
 export const DEFAULT_SETTINGS = {
   cropId: DEFAULT_CROP_ID,
   palms: 10,
-  currentMinutes: 160,
-  drippersPerPalm: 4,
+  currentMinutes: 170,
+  drippersPerPalm: 8,
   dripperLph: 8,
-  flowLph: 4 * 8,
+  flowLph: 8 * 8,
   kc: getCrop(DEFAULT_CROP_ID).kc,
   areaM2: getCrop(DEFAULT_CROP_ID).areaM2,
   location: { ...LIWA, isLiwa: true },
