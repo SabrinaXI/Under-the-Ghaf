@@ -9,7 +9,7 @@ import { LIWA } from './forecast.js'
  */
 export const DEFAULT_SETTINGS = {
   cropId: DEFAULT_CROP_ID,
-  palms: 100,
+  palms: 10,
   currentMinutes: 170,
   drippersPerPalm: 12,
   dripperLph: 8,

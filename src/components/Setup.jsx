@@ -107,12 +107,6 @@ export default function Setup({ settings, onSave }) {
   }
 
   const hasErrors = Object.keys(errors).length > 0
-  const count = Number(form.drippersPerPalm)
-  const each = Number(form.dripperLph)
-  const totalFlow =
-    Number.isInteger(count) && count >= 1 && Number.isFinite(each) && each > 0 && form.dripperLph.trim() !== ''
-      ? count * each
-      : null
 
   return (
     <form className="screen setup" onSubmit={submit} noValidate>
@@ -189,15 +183,6 @@ export default function Setup({ settings, onSave }) {
               </button>
             ))}
           </div>
-          {totalFlow !== null && (
-            <p className="total-flow">
-              {t('setup.totalFlow', {
-                count: formatNumber(Number(form.drippersPerPalm)),
-                each: formatNumber(Number(form.dripperLph), 2),
-                total: formatNumber(totalFlow, 1),
-              })}
-            </p>
-          )}
         </section>
 
         <section className="card">

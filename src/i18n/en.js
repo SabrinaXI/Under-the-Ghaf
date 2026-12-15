@@ -25,17 +25,15 @@ const en = {
 
   setup: {
     title: 'Your farm',
-    subtitle: 'A few details so we can work out your watering. We keep them on this phone.',
+    subtitle: 'A few details so we can work out your watering.',
     crop: 'Crop',
     palms: 'Number of palms',
     currentMinutes: 'How long you water now',
     currentMinutesHint: 'Minutes per day, for each palm',
     drippers: 'Drippers per palm',
-    drippersHint: 'Count the drippers or bubblers around one palm.',
+    drippersHint: 'Count the drippers around one palm.',
     dripperFlow: 'Flow of each dripper',
-    dripperFlowHint:
-      'The flow is printed on the dripper, usually on its side or top, e.g. "8 L/h" or just "8". Common sizes are 2, 4 and 8 L/h.',
-    totalFlow: 'Total for each palm: {count} × {each} L/h = {total} L/h',
+    dripperFlowHint: 'Printed on the dripper, e.g. 8 L/h.',
     minutes: 'min',
     lph: 'L/h',
     location: 'Farm location',
@@ -80,15 +78,8 @@ const en = {
     today: 'today',
     litres: 'That’s about {litres} litres per palm',
     farmTotal: '{litres} litres for all {palms} palms',
-    vsNow: 'You water {minutes} min now',
-    lessThanNow: '{minutes} min less than now',
-    moreThanNow: '{minutes} min more than now',
-    sameAsNow: 'Same as your current routine',
-    buddy: {
-      happy: 'Saving water today!',
-      calm: 'Just right today',
-      thirsty: 'I’m thirsty today',
-    },
+    savingTitle: 'You’re saving Al Dhafra’s groundwater by watering less than your usual routine.',
+    savingFarm: 'Today you save {litres} on the whole farm.',
   },
 
   why: {
@@ -126,11 +117,10 @@ const en = {
 
   savings: {
     title: 'Your water savings',
-    subtitle: 'Your current routine compared with today’s recommendation',
-    now: 'Now',
+    subtitle: 'Your usual routine compared with today’s recommendation, for the whole farm ({palms} palms)',
+    now: 'Usual',
     recommended: 'Recommended',
-    perPalm: 'Per palm',
-    wholeFarm: 'Whole farm ({palms} palms)',
+    savedTitle: 'Water saved on the whole farm',
     day: 'Day',
     week: 'Week',
     year: 'Year',
@@ -142,10 +132,9 @@ const en = {
     percentLess: 'That’s {percent}% less water',
     litres: '{n} L',
     millionLitres: '{n} million L',
-    counterLabel: 'litres stay underground today, across your farm',
-    planetCaption: 'Your oasis grows greener the more water you save. Every litre stays in Al Dhafra’s groundwater.',
+    counterLabel: 'of water saved today on your whole farm by using Under the Ghaf.',
+    planetCaption: 'Thank you for caring for Al Dhafra’s groundwater. 💧',
     planetThirsty: 'Your palms need a little more water today. Your oasis will grow once they’re happy.',
-    teaser: 'Today you save {litres} on the whole farm',
     seeSavings: 'See savings',
   },
 

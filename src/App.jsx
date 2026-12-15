@@ -1,15 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
-import { formatLitres, getLanguage, LANG_DIR, t } from './i18n/index.js'
+import { getLanguage, LANG_DIR, t } from './i18n/index.js'
 import { loadJson, saveJson } from './lib/storage.js'
 import { DEFAULT_SETTINGS, normaliseSettings } from './lib/settings.js'
-import { average, dailyPlan, savings } from './lib/waterEngine.js'
+import { average, dailyPlan } from './lib/waterEngine.js'
 import { useForecast } from './hooks/useForecast.js'
 // The chat preview (components/AskAboutPalms.jsx) is kept for when the real chat is built.
 import ComingSoon from './components/ComingSoon.jsx'
 import BottomNav from './components/BottomNav.jsx'
 // The 7-day list (components/Forecast.jsx) is kept for later; the tab shows "coming soon" for now.
+// The "How it works" card (components/HowItWorks.jsx) is kept for later, off the Today screen for now.
 import Home from './components/Home.jsx'
-import HowItWorks from './components/HowItWorks.jsx'
 import Savings from './components/Savings.jsx'
 import Setup from './components/Setup.jsx'
 import { ErrorCard, Loading, StaleBanner } from './components/Status.jsx'
@@ -138,28 +138,11 @@ function Dashboard({ settings, tab, onTab }) {
             yesterday={forecast.yesterday}
             weekAvgEt0={weekAvgEt0}
             settings={settings}
+            onOpenSavings={() => onTab('savings')}
           />
-          <SavingsTeaser day={today} settings={settings} onOpen={() => onTab('savings')} />
-          <HowItWorks et0={today.et0} kc={settings.kc} areaM2={settings.areaM2} />
         </>
       )}
       {tab === 'savings' && <Savings day={today} settings={settings} />}
     </main>
-  )
-}
-
-function SavingsTeaser({ day, settings, onOpen }) {
-  const s = savings({
-    currentMinutes: settings.currentMinutes,
-    flowLph: settings.flowLph,
-    recommendedLitres: day.litres,
-    plants: settings.palms,
-  })
-  if (!s || s.farm.day <= 0) return null
-  return (
-    <button type="button" className="card teaser" onClick={onOpen}>
-      <span>{t('savings.teaser', { litres: formatLitres(s.farm.day) })}</span>
-      <span className="teaser-cta">{t('savings.seeSavings')} →</span>
-    </button>
   )
 }
