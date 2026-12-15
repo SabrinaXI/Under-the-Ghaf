@@ -8,6 +8,14 @@ import { PinIcon } from './Illustrations.jsx'
 /** Common dripper sizes, offered as quick buttons. */
 const COMMON_DRIPPER_LPH = [2, 4, 8]
 
+/** Say why location failed: 1 blocked, 2 not found, 3 too slow. */
+function geoMessage(err) {
+  if (err?.code === 1) return t('setup.geoDenied')
+  if (err?.code === 2) return t('setup.geoUnavailable')
+  if (err?.code === 3) return t('setup.geoTimeout')
+  return t('setup.geoError')
+}
+
 /** Strings in the form, numbers in settings. */
 function toForm(s) {
   return {
@@ -59,18 +67,29 @@ export default function Setup({ settings, onSave }) {
       return
     }
     setGeo({ status: 'busy', message: '' })
+    const found = (pos) => {
+      setForm((f) => ({
+        ...f,
+        lat: pos.coords.latitude.toFixed(3),
+        lon: pos.coords.longitude.toFixed(3),
+        isLiwa: false,
+      }))
+      setGeo({ status: 'idle', message: '' })
+    }
+    const failed = (err) => setGeo({ status: 'error', message: geoMessage(err) })
+    // A quick rough fix first. iPhones sometimes can't give one, so if that
+    // fails for any reason other than "blocked", try again with GPS.
     navigator.geolocation.getCurrentPosition(
-      (pos) => {
-        setForm((f) => ({
-          ...f,
-          lat: pos.coords.latitude.toFixed(3),
-          lon: pos.coords.longitude.toFixed(3),
-          isLiwa: false,
-        }))
-        setGeo({ status: 'idle', message: '' })
+      found,
+      (err) => {
+        if (err?.code === 1) return failed(err)
+        navigator.geolocation.getCurrentPosition(found, failed, {
+          enableHighAccuracy: true,
+          timeout: 20000,
+          maximumAge: 0,
+        })
       },
-      () => setGeo({ status: 'error', message: t('setup.geoError') }),
-      { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 },
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 },
     )
   }
 

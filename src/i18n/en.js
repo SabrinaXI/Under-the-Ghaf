@@ -45,6 +45,11 @@ const en = {
     lat: 'Latitude',
     lon: 'Longitude',
     geoError: 'Could not get your location. You can type the coordinates instead.',
+    geoDenied:
+      'Location is blocked for this website. Allow it in your phone settings and reload, or type the coordinates.',
+    geoUnavailable:
+      'Your phone could not find its location. Turn on Wi-Fi and try again, or type the coordinates.',
+    geoTimeout: 'Finding your location took too long. Try again, or type the coordinates.',
     geoUnsupported: 'This phone or browser cannot share location.',
     advanced: 'Advanced settings',
     advancedHint: 'Only change these if you know your crop coefficient and palm area.',
