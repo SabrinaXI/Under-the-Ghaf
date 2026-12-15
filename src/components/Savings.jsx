@@ -73,7 +73,6 @@ export default function Savings({ day, settings }) {
             <Row label={t('savings.week')} value={s.farm.week} />
             <Row label={t('savings.year')} value={s.farm.year} />
           </div>
-          <p className="muted small">{t('savings.yearNote')}</p>
         </>
       )}
     </section>

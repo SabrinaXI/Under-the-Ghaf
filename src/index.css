@@ -571,6 +571,32 @@ button:disabled {
   font-size: 0.88rem;
 }
 
+/* Location and advanced settings, same compact size as the fields above. */
+.setup .card .btn {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 0.92rem;
+}
+
+.setup .location-now {
+  font-size: 0.92rem;
+}
+
+.setup .two-col .number-input {
+  font-size: 0.98rem;
+}
+
+.setup details.card > summary {
+  font-size: 0.98rem;
+  min-height: 28px;
+}
+
+.setup details.card > summary::after {
+  width: 28px;
+  height: 28px;
+  font-size: 1.1rem;
+}
+
 .field {
   display: flex;
   flex-direction: column;

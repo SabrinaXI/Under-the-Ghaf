@@ -125,8 +125,6 @@ const en = {
     week: 'Week',
     year: 'Year',
     saved: 'saved',
-    yearNote:
-      'Week and year assume every day is like today. Savings are bigger in winter and smaller in summer.',
     needMore:
       'Your palms need more water than you give them now. Consider watering a little longer today.',
     percentLess: 'That’s {percent}% less water',

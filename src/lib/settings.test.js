@@ -7,9 +7,9 @@ describe('normaliseSettings drippers', () => {
     expect(s.flowLph).toBe(24)
   })
 
-  it('uses 12 × 8 L/h by default', () => {
+  it('uses 4 × 8 L/h by default', () => {
     const s = normaliseSettings(null)
-    expect(s.drippersPerPalm).toBe(12)
+    expect(s.drippersPerPalm).toBe(4)
     expect(s.dripperLph).toBe(8)
     expect(s.flowLph).toBe(DEFAULT_SETTINGS.flowLph)
   })
@@ -21,6 +21,6 @@ describe('normaliseSettings drippers', () => {
 
   it('falls back to defaults for broken values', () => {
     const s = normaliseSettings({ drippersPerPalm: 0, dripperLph: -2 })
-    expect(s.flowLph).toBe(96)
+    expect(s.flowLph).toBe(32)
   })
 })

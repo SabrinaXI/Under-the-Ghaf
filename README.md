@@ -84,8 +84,8 @@ All calculation logic is in [`src/lib/waterEngine.js`](src/lib/waterEngine.js)
 
   This matches the researched range of ~50 to ~150 L/day. A unit test
   guards it.
-- **Example routine:** 12 drippers × 8 L/h = 96 L/h, run for 170 min =
-  272 L/day per palm, close to the common flat practice of about 275 L. Farmers replace it with their own numbers.
+- **Example routine:** 4 drippers × 8 L/h = 32 L/h, run for 160 min =
+  about 85 L/day per palm. Farmers replace it with their own numbers. Farmers replace it with their own numbers.
 
 ### Data source
 
