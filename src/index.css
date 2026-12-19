@@ -532,6 +532,9 @@ button:disabled {
 
 .setup .card {
   padding: 16px;
+  /* A clearer edge so each card stands out from the night sky. */
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  background: rgba(22, 28, 68, 0.78);
 }
 
 .setup .field {
@@ -587,9 +590,12 @@ button:disabled {
 }
 
 .measure {
-  padding: 10px 12px;
-  border: 1px dashed var(--field-line);
-  border-radius: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgba(251, 191, 36, 0.45);
+  border-radius: 16px;
+  /* Warm sand colour, so the cup test stands apart from the form. */
+  background: linear-gradient(160deg, rgba(251, 191, 36, 0.28), rgba(249, 115, 22, 0.18));
+  box-shadow: 0 0 22px -8px rgba(251, 191, 36, 0.45);
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -599,7 +605,15 @@ button:disabled {
   cursor: pointer;
   font-weight: 800;
   font-size: 0.9rem;
-  color: var(--water-glow);
+  color: #fcd34d;
+}
+
+.measure .field-hint {
+  color: #f3e6cf;
+}
+
+.measure .number-input {
+  background: rgba(20, 14, 30, 0.45);
 }
 
 .cup-test {
