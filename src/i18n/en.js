@@ -34,6 +34,14 @@ const en = {
     drippersHint: 'Count the drippers around one palm.',
     dripperFlow: 'Flow of each dripper',
     dripperFlowHint: 'Printed on the dripper, e.g. 8 L/h.',
+    measure: {
+      title: 'Can’t read it? Measure it',
+      steps:
+        'Hold a cup under one dripper for 1 minute while the water is on. Measure the water in millilitres (ml) and type it here.',
+      ml: 'Water in 1 minute',
+      result: 'That’s {lph} L/h',
+      use: 'Use {lph} L/h',
+    },
     minutes: 'min',
     lph: 'L/h',
     location: 'Farm location',

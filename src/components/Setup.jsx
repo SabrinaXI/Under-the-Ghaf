@@ -202,6 +202,7 @@ export default function Setup({ settings, onSave }) {
               </button>
             ))}
           </div>
+          <MeasureFlow onUse={(lph) => set('dripperLph')(String(lph))} />
         </section>
 
         <section className="card">
@@ -299,5 +300,38 @@ export default function Setup({ settings, onSave }) {
         </button>
       </div>
     </form>
+  )
+}
+
+/**
+ * Bucket test for farmers who can't read the dripper: water caught from one
+ * dripper in 1 minute (ml) × 60 ÷ 1000 = litres per hour.
+ */
+function MeasureFlow({ onUse }) {
+  const [ml, setMl] = useState('')
+  const n = Number(ml)
+  const lph = ml.trim() !== '' && Number.isFinite(n) && n > 0 ? Math.round((n * 60) / 100) / 10 : null
+  return (
+    <details className="measure">
+      <summary>{t('setup.measure.title')}</summary>
+      <p className="field-hint">{t('setup.measure.steps')}</p>
+      <NumberField
+        label={t('setup.measure.ml')}
+        value={ml}
+        onChange={setMl}
+        unit="ml"
+        step={10}
+        stepper={false}
+        decimal
+      />
+      {lph !== null && (
+        <div className="measure-result">
+          <span>{t('setup.measure.result', { lph: formatNumber(lph, 1) })}</span>
+          <button type="button" className="btn btn-secondary" onClick={() => onUse(lph)}>
+            {t('setup.measure.use', { lph: formatNumber(lph, 1) })}
+          </button>
+        </div>
+      )}
+    </details>
   )
 }

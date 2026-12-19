@@ -47,5 +47,12 @@ Testers are described by role only. Both agreed to share their answers and photo
 4. **A single daily number works for non-experts.** The tester found it easy to
    understand and said she would use it.
 5. **Not everyone knows their dripper flow.** People who water "until the soil
-   is wet" may not know their minutes or litres. A future version could guide
-   them, for example with a simple bucket test.
+   is wet" may not know their minutes or litres, so we added a simple
+   measuring guide (see below).
+
+## What we changed
+
+- **Added "Can't read it? Measure it"** to the setup screen (after Milestone 3).
+  Our testers water "until the soil is wet" and did not know their dripper
+  flow, so the app now guides a 1-minute cup test: catch the water from one
+  dripper, type the millilitres, and the app works out the flow in L/h.

@@ -586,6 +586,31 @@ button:disabled {
   font-size: 0.98rem;
 }
 
+.measure {
+  padding: 10px 12px;
+  border: 1px dashed var(--field-line);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.measure > summary {
+  cursor: pointer;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--water-glow);
+}
+
+.measure-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-weight: 800;
+}
+
 .setup details.card > summary {
   font-size: 0.98rem;
   min-height: 28px;

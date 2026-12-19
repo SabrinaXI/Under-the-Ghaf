@@ -4,10 +4,19 @@
 
 A React web app water-saving assistant for small family farms in
 Al Dhafra, UAE. It gives the farmer one simple daily answer:
-**"How much to water each crop today to prevent overwatering and depleting UAE's groundwater."**
+**"How long to water each date palm today"**, so farms stop overwatering
+and pump less of Al Dhafra's groundwater.
 
 Built for the **Tatweer Hackathon (Edition 2), Track 1: Environment:
 protecting Al Dhafra's water and nature.**
+
+### 👉 Try it: **https://under-the-ghaf.vercel.app**
+
+Open it on your phone. Tap **Start now**, keep the example farm (or enter
+your own) and tap **Save and see today**. No sign-up, nothing is collected.
+
+- **Demo video:** https://youtube.com/shorts/Er_usNzOM7s
+- **User testing:** [TESTING.md](TESTING.md)
 
 ---
 
@@ -37,19 +46,25 @@ Under the Ghaf turns that science into one number a farmer can act on. The only 
 
 ## What this build does
 
-- **Welcome screen** 
-- **Farm setup** with a few fields: crop (date palm),
-  number of palms, current watering (minutes/day), drippers per palm, and the
-  flow of each dripper (L/h, printed on the dripper; quick buttons for 2, 4
-  and 8). The app multiplies them to get the total flow per palm. Location defaults to Liwa. You can type coordinates or use "Use my
-  location". **Advanced settings** (Kc and effective area) are collapsed by
-  default.
-- **Today**: shows minutes per palm, litres per palm, litres
-  for the whole farm, and a comparison with the current routine.
-- **Savings**: current routine vs recommended, and water saved per day,
-  week and year, for one palm and for the whole farm.
-- **Ask about your palms**: a **"Coming soon"** feature!
-  It does not work yet.
+- **Welcome screen**
+- **Farm setup** with a few fields: crop (date palm), number of palms,
+  current watering (minutes/day), drippers per palm, and the flow of each
+  dripper (L/h, printed on the dripper; quick buttons for 2, 4 and 8). The
+  app multiplies them to get the total flow per palm.
+  - **Can't read the dripper? Measure it:** catch the water from one dripper
+    for 1 minute, type the millilitres, and the app works out the flow
+    (ml × 60 ÷ 1000 = L/h).
+  - Location defaults to Liwa. You can type coordinates or use "Use my
+    location". **Advanced settings** (Kc and effective area) are collapsed
+    by default.
+- **Today**: minutes per palm, litres per palm and for the whole farm, a
+  "Why?" explanation (hotter, windier, rain...) and, when the advice is less
+  than the usual routine, the water saved on the whole farm today.
+- **Savings**: usual routine vs recommended for the whole farm, and water
+  saved per day, week and year.
+- **Works offline** with the last forecast, and shows when it was updated.
+- **Next 7 days** and **Ask about your palms** (Arabic or English, text or
+  voice) are marked **"Coming soon"**. They do not work yet.
 
 ## The model (FAO-56, single crop coefficient)
 
@@ -97,6 +112,71 @@ All calculation logic is in [`src/lib/waterEngine.js`](src/lib/waterEngine.js)
 only to explain today's change. Open-Meteo calculates ET0 with the FAO-56
 Penman-Monteith equation from its weather models.
 
+## Tested with real people
+
+We tested the app with 2 people outside the team, both home date palm owners
+in the UAE (not farmers). Full notes and photos (shared with consent):
+[TESTING.md](TESTING.md).
+
+- A **university student** growing young palms in her family's backyard
+  waters "until the soil becomes moist, once a day". The app suggested **less
+  water** than she gives; she found it **easy to understand** and **would use
+  it**.
+- A **villa resident** with one mature palm waters about **150 L a day**, a
+  bit less in winter and more in summer.
+
+**What we learned:** people water by feel or habit, not by the weather, and
+don't know their palm's daily need. Not everyone knows their dripper flow.
+Our testers were not farmers, so the next step is testing with farm owners
+in Al Dhafra.
+
+## Changes since Milestone 3
+
+- **Added "Can't read it? Measure it"** on the setup screen. Testers water
+  "until the soil is wet" and did not know their dripper flow, so the app now
+  guides a 1-minute cup test and works out the flow for them.
+- **README:** added the live link, demo video, user testing, what already
+  exists, and who runs it / what it costs.
+
+## What already exists, and how this is different
+
+- **ADAFSA's Electronic Irrigation Calculator** is an official web form. It
+  works out irrigation minutes from a weather station's previous-day data and
+  about a dozen technical inputs (planting date, shading percent, dripper and
+  line spacing, leaching fraction, system efficiency), filled in each time.
+- **Smart irrigation controllers and soil-moisture sensors** adjust watering
+  automatically, but cost money, need installation and upkeep, and are rare
+  on small family farms.
+- **Research** (FAO-56, studies on UAE date palms) already gives the science,
+  but in papers and tables that farmers don't use day to day.
+
+**Under the Ghaf is different because it:**
+1. asks only **a few simple questions, once** (palms, drippers, usual
+   routine), then gives **one answer in minutes** every day;
+2. uses **today's weather forecast**, not yesterday's measurement, and
+   updates **automatically**, with no form to fill in again;
+3. **explains why** today's answer changed, and **shows the water saved**
+   against the farmer's usual routine, which motivates them to follow it;
+4. needs **no hardware, no sign-up and no cost**, just a phone, and works
+   offline.
+
+## Who runs it, what it costs, who benefits
+
+- **Cost:** almost nothing to run. It is a static website with no server or
+  database: weather comes free from Open-Meteo, hosting is on Vercel's free
+  plan. For official or commercial use, both have paid plans (Vercel Pro and
+  the Open-Meteo API subscription, each tens of dollars a month), or the app
+  can be hosted on any government web server.
+- **Who runs it:** today, our team. Long term it fits with **ADAFSA's farmer
+  extension services** or a **farmers' cooperative** in Al Dhafra, which
+  could share it with farms and add local data (Kc values, salinity).
+- **Who benefits:** family farm owners and farm workers (less pumping, lower
+  energy and fuel cost for pumps, less salt build-up from overwatering), and
+  everyone in Al Dhafra who depends on its groundwater.
+- **Next steps:** Arabic language, test with Al Dhafra farm owners, a 7-day
+  plan, salinity (leaching) and system efficiency settings, and WhatsApp or
+  SMS reminders.
+
 ## Assumptions and limitations
 
 This is a **guide, not a prescription**. Known limitations:
@@ -117,8 +197,7 @@ This is a **guide, not a prescription**. Known limitations:
 6. **Forecast uncertainty.** ET0 comes from a weather model forecast, not an
    on-farm sensor.
 7. **"Year" savings** assume every day is like today (today's saving × 365).
-   This overstates the yearly saving in winter and understates it in summer,
-   and the UI says so.
+   This overstates the yearly saving in winter and understates it in summer.
 8. **Kc for date palms** varies across studies and growth stages.
    Region-specific values (e.g. from ICBA) should replace the default when
    available.
@@ -134,6 +213,7 @@ src/
     forecast.js           Open-Meteo client and parsing
     forecast.test.js
     settings.js           default farm settings and validation
+    settings.test.js
     storage.js            safe localStorage wrapper
   i18n/
     en.js                 ALL UI text (translate this for Arabic)
@@ -141,22 +221,32 @@ src/
   hooks/
     useForecast.js        fetching, caching, offline handling
   components/
-    Home, Setup, Today, Forecast, Savings, AskAboutPalms, HowItWorks,
-    TopBar, BottomNav, NumberField, Status, Illustrations (inline SVG)
+    Home, Setup, Today, Savings, ComingSoon, TopBar, BottomNav,
+    NumberField, Status, Illustrations, Scenes (inline SVG)
+    Forecast, AskAboutPalms, HowItWorks   kept for later, not shown yet
   App.jsx                 screens and tabs
   index.css               Liwa palette, mobile-first styles
 ```
 
 ## Run it locally
 
-Requires Node.js
+Requires Node.js 20 or newer.
 
 ```bash
 npm install
 npm run dev        # open the URL it prints (http://localhost:5173)
-
+npm test           # run the unit tests
 ```
 
 To try it on your phone, run `npx vite --host` and open the "Network"
-URL from a phone on the same Wi-Fi. 
+URL from a phone on the same Wi-Fi.
+
+## AI tools used
+
+- **Claude Code** (Anthropic): helped write and review the code, the
+  README and the science guide.
+- **ChatGPT** (OpenAI): helped research the date palm water-use studies.
+
+All features, wording and design decisions were directed and checked by our
+team.
 
