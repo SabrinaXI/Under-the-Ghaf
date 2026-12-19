@@ -2,10 +2,7 @@
 
 **Save Al Dhafra's groundwater.**
 
-A React web app water-saving assistant for small family farms in
-Al Dhafra, UAE. It gives the farmer one simple daily answer:
-**"How long to water each date palm today"**, so farms stop overwatering
-and pump less of Al Dhafra's groundwater.
+A React web app water-saving assistant for small family farms in Al Dhafra, UAE. It gives the farmer one simple daily answer: "How much to water each crop today to prevent overwatering and depleting UAE's groundwater."
 
 Built for the **Tatweer Hackathon (Edition 2), Track 1: Environment:
 protecting Al Dhafra's water and nature.**
