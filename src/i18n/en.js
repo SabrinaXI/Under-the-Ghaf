@@ -17,7 +17,6 @@ const en = {
 
   nav: {
     today: 'Today',
-    week: '7 days',
     savings: 'Savings',
     ask: 'Ask',
     farm: 'My farm',
@@ -121,18 +120,9 @@ const en = {
 
   soon: {
     feature: 'Feature coming soon',
-    week: 'Plan ahead with watering minutes for each of the next 7 days.',
     ask: 'Ask anything about your palms in Arabic or English, by text or voice.',
   },
 
-  week: {
-    title: 'Next 7 days',
-    subtitle: 'Minutes for each palm, each day',
-    today: 'Today',
-    tomorrow: 'Tomorrow',
-    litresShort: '{litres} L',
-    weekTotal: 'This week: {litres} L per palm',
-  },
 
   savings: {
     title: 'Your water savings',

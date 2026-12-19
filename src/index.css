@@ -1556,7 +1556,7 @@ details.card[open] > summary::after {
   max-width: var(--app-max);
   margin-inline: auto;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
   background: rgba(8, 12, 34, 0.97);
   backdrop-filter: blur(14px);

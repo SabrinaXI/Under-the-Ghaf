@@ -1,9 +1,8 @@
 import { t } from '../i18n/index.js'
-import { CalendarIcon, ChatIcon, SaveIcon, SunIcon } from './Illustrations.jsx'
+import { ChatIcon, SaveIcon, SunIcon } from './Illustrations.jsx'
 
 const TABS = [
   { id: 'today', Icon: SunIcon },
-  { id: 'week', Icon: CalendarIcon, soon: true },
   { id: 'savings', Icon: SaveIcon },
   { id: 'ask', Icon: ChatIcon, soon: true },
 ]

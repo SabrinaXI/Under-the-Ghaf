@@ -7,7 +7,6 @@ import { useForecast } from './hooks/useForecast.js'
 // The chat preview (components/AskAboutPalms.jsx) is kept for when the real chat is built.
 import ComingSoon from './components/ComingSoon.jsx'
 import BottomNav from './components/BottomNav.jsx'
-// The 7-day list (components/Forecast.jsx) is kept for later; the tab shows "coming soon" for now.
 // The "How it works" card (components/HowItWorks.jsx) is kept for later, off the Today screen for now.
 import Home from './components/Home.jsx'
 import Savings from './components/Savings.jsx'
@@ -106,14 +105,7 @@ function Dashboard({ settings, tab, onTab }) {
   const today = plan[0]
   const hasData = today && today.litres !== null
 
-  // These tabs don't need weather data.
-  if (tab === 'week') {
-    return (
-      <main className="screen content with-nav">
-        <ComingSoon title={t('week.title')} description={t('soon.week')} />
-      </main>
-    )
-  }
+  // This tab doesn't need weather data.
   if (tab === 'ask') {
     return (
       <main className="screen content with-nav">

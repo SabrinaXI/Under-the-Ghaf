@@ -67,8 +67,8 @@ Under the Ghaf turns that science into one number a farmer can act on. The only 
   (and on My farm). Arabic flips the whole layout right-to-left and the
   choice is remembered on the phone.
 - **Works offline** with the last forecast, and shows when it was updated.
-- **Next 7 days** and **Ask about your palms** (Arabic or English, text or
-  voice) are marked **"Coming soon"**. They do not work yet.
+- **Ask about your palms** (Arabic or English, text or voice) is marked
+  **"Coming soon"**. It does not work yet.
 
 ## The model (FAO-56, single crop coefficient)
 
@@ -230,7 +230,7 @@ src/
   components/
     Home, Setup, Today, Savings, ComingSoon, TopBar, BottomNav, LanguageSwitch,
     NumberField, Status, Illustrations, Scenes (inline SVG)
-    Forecast, AskAboutPalms, HowItWorks   kept for later, not shown yet
+    AskAboutPalms, HowItWorks   kept for later, not shown yet
   App.jsx                 screens and tabs
   index.css               Liwa palette, mobile-first styles
 ```
