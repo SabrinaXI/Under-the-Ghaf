@@ -12,7 +12,7 @@ protecting Al Dhafra's water and nature.**
 Open it on your phone. Tap **Start now**, keep the example farm (or enter
 your own) and tap **Save and see today**. No sign-up, nothing is collected.
 
-- **Demo video:** https://youtube.com/shorts/Er_usNzOM7s
+- **Demo video:** https://youtube.com/shorts/G8Iq3UAxKXg?is=xHxvSesjRRDoowkK
 - **User testing:** [TESTING.md](TESTING.md)
 
 ---
