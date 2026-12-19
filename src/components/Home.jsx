@@ -1,9 +1,11 @@
 import { t } from '../i18n/index.js'
 import { HeroScene } from './Scenes.jsx'
+import LanguageSwitch from './LanguageSwitch.jsx'
 
-export default function Home({ hasSetup, onStart }) {
+export default function Home({ hasSetup, onStart, onLanguage }) {
   return (
     <main className="screen home">
+      <LanguageSwitch className="home-lang" onChange={onLanguage} />
       <div className="home-hero">
         <HeroScene className="home-scene" />
       </div>

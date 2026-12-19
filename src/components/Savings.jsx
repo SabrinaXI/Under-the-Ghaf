@@ -37,7 +37,7 @@ export default function Savings({ day, settings }) {
         <p className="planet-caption">{t('savings.planetThirsty')}</p>
       ) : (
         <>
-          <p className="planet-counter">{formatNumber(counter)} L</p>
+          <p className="planet-counter">{litres(counter)}</p>
           <p className="planet-unit">{t('savings.counterLabel')}</p>
           <p className="planet-caption muted">{t('savings.planetCaption')}</p>
         </>
@@ -51,12 +51,12 @@ export default function Savings({ day, settings }) {
         <div className="compare-row">
           <span className="compare-label">{t('savings.now')}</span>
           <span className="compare-bar now" style={{ width: `${(usualFarm / max) * 100}%` }} />
-          <strong>{formatNumber(usualFarm)} L</strong>
+          <strong>{litres(usualFarm)}</strong>
         </div>
         <div className="compare-row">
           <span className="compare-label">{t('savings.recommended')}</span>
           <span className="compare-bar rec" style={{ width: `${(recFarm / max) * 100}%` }} />
-          <strong>{formatNumber(recFarm)} L</strong>
+          <strong>{litres(recFarm)}</strong>
         </div>
       </div>
 

@@ -1,11 +1,12 @@
 /**
- * All English UI text lives here. To add Arabic later, create ar.js with the
- * same keys, register it in src/i18n/index.js and set dir="rtl".
+ * All English UI text lives here. ar.js has the same keys in Arabic.
  * Use {name} placeholders for values.
  */
 const en = {
   appName: 'Under the Ghaf',
   tagline: "Water smarter. Save Al Dhafra's groundwater.",
+  langSwitch: 'العربية',
+  langLabel: 'Switch to Arabic',
 
   home: {
     intro:
@@ -39,12 +40,14 @@ const en = {
       steps:
         'Hold a cup under one dripper for 1 minute while the water is on. Measure the water in millilitres (ml) and type it here.',
       ml: 'Water in 1 minute',
+      mlUnit: 'ml',
       result: 'Your dripper is about {lph} L/h',
       timer: '1 min',
       use: 'Use {lph} L/h',
     },
     minutes: 'min',
     lph: 'L/h',
+    areaUnit: 'm²',
     location: 'Farm location',
     locationLiwa: 'Liwa Oasis',
     locationCustom: 'Custom location',
@@ -89,6 +92,7 @@ const en = {
     waterEach: 'Water each palm for',
     minutes: 'minutes',
     minute: 'minute',
+    minutesFew: 'minutes',
     today: 'today',
     litres: 'That’s about {litres} litres per palm',
     farmTotal: '{litres} litres for all {palms} palms',
@@ -111,6 +115,7 @@ const en = {
     lessWithDrivers: '{drivers} today, so your palms need less water.',
     moreWithDrivers: '{drivers} today, so your palms need more water.',
     weather: '{temp}°C max · wind up to {wind} km/h',
+    kmh: 'km/h',
     and: 'and',
   },
 
@@ -147,7 +152,7 @@ const en = {
     counterLabel: 'of water saved today on your whole farm by using Under the Ghaf.',
     planetCaption: 'Thank you for caring for Al Dhafra’s groundwater. 💧',
     planetThirsty: 'Your palms need a little more water today. Your oasis will grow once they’re happy.',
-    seeSavings: 'See savings',
+    seeSavings: 'See savings →',
   },
 
   ask: {

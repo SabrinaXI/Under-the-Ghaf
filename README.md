@@ -63,6 +63,9 @@ Under the Ghaf turns that science into one number a farmer can act on. The only 
   than the usual routine, the water saved on the whole farm today.
 - **Savings**: usual routine vs recommended for the whole farm, and water
   saved per day, week and year.
+- **Arabic and English:** a switch at the top right of the welcome screen
+  (and on My farm). Arabic flips the whole layout right-to-left and the
+  choice is remembered on the phone.
 - **Works offline** with the last forecast, and shows when it was updated.
 - **Next 7 days** and **Ask about your palms** (Arabic or English, text or
   voice) are marked **"Coming soon"**. They do not work yet.
@@ -137,6 +140,8 @@ in Al Dhafra.
   "until the soil is wet" and did not know their dripper flow, so the app now
   shows a 1-minute cup test (with an animation) and turns the result into
   the closest dripper size: 2, 4 or 8 L/h.
+- **Added Arabic.** Most farm owners and workers in Al Dhafra read Arabic
+  first, so the whole app can now switch between Arabic and English.
 - **README:** added the live link, demo video, user testing, what already
   exists, and who runs it / what it costs.
 
@@ -175,7 +180,7 @@ in Al Dhafra.
 - **Who benefits:** family farm owners and farm workers (less pumping, lower
   energy and fuel cost for pumps, less salt build-up from overwatering), and
   everyone in Al Dhafra who depends on its groundwater.
-- **Next steps:** Arabic language, test with Al Dhafra farm owners, a 7-day
+- **Next steps:** test with Al Dhafra farm owners, a 7-day
   plan, salinity (leaching) and system efficiency settings, and WhatsApp or
   SMS reminders.
 
@@ -218,12 +223,12 @@ src/
     settings.test.js
     storage.js            safe localStorage wrapper
   i18n/
-    en.js                 ALL UI text (translate this for Arabic)
-    index.js              t(), number/date formatting, text direction
+    en.js, ar.js          ALL UI text, in English and Arabic
+    index.js              t(), language switch, number/date formatting, text direction
   hooks/
     useForecast.js        fetching, caching, offline handling
   components/
-    Home, Setup, Today, Savings, ComingSoon, TopBar, BottomNav,
+    Home, Setup, Today, Savings, ComingSoon, TopBar, BottomNav, LanguageSwitch,
     NumberField, Status, Illustrations, Scenes (inline SVG)
     Forecast, AskAboutPalms, HowItWorks   kept for later, not shown yet
   App.jsx                 screens and tabs

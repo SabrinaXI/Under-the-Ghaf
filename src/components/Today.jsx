@@ -1,4 +1,4 @@
-import { formatLitres, formatNumber, t, whyText } from '../i18n/index.js'
+import { formatLitres, formatNumber, minutesWord, t, whyText } from '../i18n/index.js'
 import { explainToday, roundMinutes, savings } from '../lib/waterEngine.js'
 import { useCountUp } from '../hooks/useCountUp.js'
 import { DropIcon, ThermoIcon, WindIcon } from './Illustrations.jsx'
@@ -32,7 +32,7 @@ export default function Today({ day, yesterday, weekAvgEt0, settings, onOpenSavi
             {formatNumber(shown)}
           </span>
           <span className="big-unit">
-            {minutes === 1 ? t('today.minute') : t('today.minutes')}
+            {minutesWord(minutes)}
             <br />
             {t('today.today')}
           </span>
@@ -56,7 +56,7 @@ export default function Today({ day, yesterday, weekAvgEt0, settings, onOpenSavi
             <ThermoIcon className="icon icon-sm" />
             {formatNumber(day.tempMax)}°C
             <WindIcon className="icon icon-sm" />
-            {formatNumber(day.windMax)} km/h
+            {formatNumber(day.windMax)} {t('why.kmh')}
           </p>
         )}
       </section>
@@ -77,7 +77,7 @@ function SavingCard({ day, settings, onOpen }) {
     <button type="button" className="card teaser saving-card" onClick={onOpen}>
       <span className="saving-title">{t('today.savingTitle')}</span>
       <span className="saving-farm">{t('today.savingFarm', { litres: formatLitres(s.farm.day) })}</span>
-      <span className="teaser-cta">{t('savings.seeSavings')} →</span>
+      <span className="teaser-cta">{t('savings.seeSavings')}</span>
     </button>
   )
 }

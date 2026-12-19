@@ -1,17 +1,33 @@
+import ar from './ar.js'
 import en from './en.js'
+import { loadJson, saveJson } from '../lib/storage.js'
 
 /**
- * Tiny translation helper. Today only English exists; add `ar` here later and
- * pick it from the user's choice. LANG_DIR tells the layout which way to flow.
+ * Tiny translation helper for English and Arabic. The choice is saved on the
+ * phone. LANG_DIR tells the layout which way to flow.
  */
-const LANGS = { en }
+const LANGS = { en, ar }
 export const LANG_DIR = { en: 'ltr', ar: 'rtl' }
+const LANG_KEY = 'lang'
 
-let current = 'en'
+let current = LANGS[loadJson(LANG_KEY, 'en')] ? loadJson(LANG_KEY, 'en') : 'en'
 
+/** Switch language, remember it, and flip the page direction. */
 export function setLanguage(lang) {
-  if (LANGS[lang]) current = lang
+  if (!LANGS[lang]) return
+  current = lang
+  saveJson(LANG_KEY, lang)
+  applyLanguageToPage()
 }
+
+export function applyLanguageToPage() {
+  document.documentElement.lang = current
+  document.documentElement.dir = LANG_DIR[current]
+  document.title = LANGS[current].appName
+}
+
+// UAE Arabic uses Western digits (1, 2, 3) in daily life.
+const locale = () => (current === 'ar' ? 'ar-AE-u-nu-latn' : 'en-AE')
 
 export function getLanguage() {
   return current
@@ -28,7 +44,7 @@ export function t(key, vars) {
 /** Locale-aware number formatting. */
 export function formatNumber(n, maxFractionDigits = 0) {
   if (n === null || n === undefined || !Number.isFinite(n)) return '–'
-  return new Intl.NumberFormat(current === 'ar' ? 'ar-AE' : 'en-AE', {
+  return new Intl.NumberFormat(locale(), {
     maximumFractionDigits: maxFractionDigits,
   }).format(n)
 }
@@ -36,7 +52,7 @@ export function formatNumber(n, maxFractionDigits = 0) {
 /** Short weekday + date, e.g. "Fri 12 Dec". */
 export function formatDay(isoDate) {
   const d = new Date(`${isoDate}T12:00:00`)
-  return new Intl.DateTimeFormat(current === 'ar' ? 'ar-AE' : 'en-GB', {
+  return new Intl.DateTimeFormat(current === 'ar' ? locale() : 'en-GB', {
     weekday: 'short',
     day: 'numeric',
     month: 'short',
@@ -44,11 +60,18 @@ export function formatDay(isoDate) {
 }
 
 export function formatTime(ms) {
-  return new Intl.DateTimeFormat(current === 'ar' ? 'ar-AE' : 'en-GB', {
+  return new Intl.DateTimeFormat(current === 'ar' ? locale() : 'en-GB', {
     weekday: 'short',
     hour: '2-digit',
     minute: '2-digit',
   }).format(new Date(ms))
+}
+
+/** "minute", "minutes", or Arabic دقائق for 3–10. */
+export function minutesWord(n) {
+  if (n === 1) return t('today.minute')
+  if (current === 'ar' && n >= 3 && n <= 10) return t('today.minutesFew')
+  return t('today.minutes')
 }
 
 /** Large litre values in a readable way: "1,250 L" or "1.3 million L". */

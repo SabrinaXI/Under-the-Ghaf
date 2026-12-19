@@ -211,7 +211,7 @@ export default function Setup({ settings, onSave }) {
               {form.isLiwa ? t('setup.locationLiwa') : t('setup.locationCustom')}
               <span className="muted">
                 {' '}
-                · {form.lat}, {form.lon}
+                · <bdi dir="ltr">{form.lat}, {form.lon}</bdi>
               </span>
             </p>
             <div className="btn-row">
@@ -276,7 +276,7 @@ export default function Setup({ settings, onSave }) {
             hint={t('setup.areaHint')}
             value={form.areaM2}
             onChange={set('areaM2')}
-            unit="m²"
+            unit={t('setup.areaUnit')}
             step={1}
             decimal
             error={errors.areaM2}
@@ -317,7 +317,7 @@ function MeasureFlow({ onUse }) {
         label={t('setup.measure.ml')}
         value={ml}
         onChange={setMl}
-        unit="ml"
+        unit={t('setup.measure.mlUnit')}
         step={10}
         stepper={false}
         decimal

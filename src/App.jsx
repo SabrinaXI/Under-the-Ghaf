@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { getLanguage, LANG_DIR, t } from './i18n/index.js'
+import { applyLanguageToPage, getLanguage, t } from './i18n/index.js'
 import { loadJson, saveJson } from './lib/storage.js'
 import { DEFAULT_SETTINGS, normaliseSettings } from './lib/settings.js'
 import { average, dailyPlan } from './lib/waterEngine.js'
@@ -37,11 +37,11 @@ function Screens() {
   // Returning farmers go straight to today's answer.
   const [screen, setScreen] = useState(setupDone ? 'app' : 'home')
   const [tab, setTab] = useState('today')
+  // Text is read during render, so changing this re-renders every screen.
+  const [, setLang] = useState(getLanguage)
 
   useEffect(() => {
-    const lang = getLanguage()
-    document.documentElement.lang = lang
-    document.documentElement.dir = LANG_DIR[lang]
+    applyLanguageToPage()
   }, [])
 
   useEffect(() => {
@@ -61,7 +61,11 @@ function Screens() {
   if (screen === 'home') {
     return (
       <div className="app">
-        <Home hasSetup={setupDone} onStart={() => setScreen(setupDone ? 'app' : 'setup')} />
+        <Home
+          hasSetup={setupDone}
+          onStart={() => setScreen(setupDone ? 'app' : 'setup')}
+          onLanguage={setLang}
+        />
       </div>
     )
   }
@@ -72,6 +76,7 @@ function Screens() {
         <TopBar
           title={t('setup.title')}
           onBack={() => setScreen(setupDone ? 'app' : 'home')}
+          onLanguage={setLang}
         />
         <Setup settings={settings} onSave={saveSettings} />
       </div>
