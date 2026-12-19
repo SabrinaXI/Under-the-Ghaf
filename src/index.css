@@ -424,7 +424,11 @@ button:disabled {
   top: calc(14px + env(safe-area-inset-top));
   right: 16px;
   z-index: 2;
-  background: rgba(8, 12, 34, 0.7);
+  /* Warm gold so the language switch stands out from the night sky. */
+  border-color: rgba(251, 191, 36, 0.7);
+  background: linear-gradient(160deg, rgba(251, 191, 36, 0.32), rgba(249, 115, 22, 0.22));
+  color: #fde68a;
+  box-shadow: 0 0 18px -4px rgba(251, 191, 36, 0.55);
 }
 
 .lang-switch {
@@ -439,7 +443,7 @@ button:disabled {
 .home-hero {
   padding: 8px 8px 0;
   /* Room above the drawing for the language switch. */
-  padding-top: calc(60px + env(safe-area-inset-top));
+  padding-top: calc(84px + env(safe-area-inset-top));
 }
 
 .home-scene {
@@ -481,7 +485,7 @@ button:disabled {
 
 .home .bottom-bar {
   /* lift the button and let the dunes show behind it */
-  padding-bottom: calc(40px + env(safe-area-inset-bottom));
+  padding-bottom: calc(22px + env(safe-area-inset-bottom));
   background: none;
   justify-items: center;
 }
