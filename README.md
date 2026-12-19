@@ -51,9 +51,10 @@ Under the Ghaf turns that science into one number a farmer can act on. The only 
   current watering (minutes/day), drippers per palm, and the flow of each
   dripper (L/h, printed on the dripper; quick buttons for 2, 4 and 8). The
   app multiplies them to get the total flow per palm.
-  - **Can't read the dripper? Measure it:** catch the water from one dripper
-    for 1 minute, type the millilitres, and the app works out the flow
-    (ml × 60 ÷ 1000 = L/h).
+  - **Can't read the dripper? Measure it:** a short animation shows the cup
+    test. The farmer catches the water from one dripper for 1 minute and
+    types the millilitres. The app works out the flow (ml × 60 ÷ 1000 = L/h)
+    and picks the closest common size: 2, 4 or 8 L/h.
   - Location defaults to Liwa. You can type coordinates or use "Use my
     location". **Advanced settings** (Kc and effective area) are collapsed
     by default.
@@ -134,7 +135,8 @@ in Al Dhafra.
 
 - **Added "Can't read it? Measure it"** on the setup screen. Testers water
   "until the soil is wet" and did not know their dripper flow, so the app now
-  guides a 1-minute cup test and works out the flow for them.
+  shows a 1-minute cup test (with an animation) and turns the result into
+  the closest dripper size: 2, 4 or 8 L/h.
 - **README:** added the live link, demo video, user testing, what already
   exists, and who runs it / what it costs.
 

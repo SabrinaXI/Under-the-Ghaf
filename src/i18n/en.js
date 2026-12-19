@@ -39,7 +39,8 @@ const en = {
       steps:
         'Hold a cup under one dripper for 1 minute while the water is on. Measure the water in millilitres (ml) and type it here.',
       ml: 'Water in 1 minute',
-      result: 'That’s {lph} L/h',
+      result: 'Your dripper is about {lph} L/h',
+      timer: '1 min',
       use: 'Use {lph} L/h',
     },
     minutes: 'min',

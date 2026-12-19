@@ -602,6 +602,86 @@ button:disabled {
   color: var(--water-glow);
 }
 
+.cup-test {
+  width: 100%;
+  max-width: 260px;
+  height: auto;
+  margin: 2px auto 0;
+  display: block;
+}
+
+/* One 4-second loop stands for the 1-minute test. */
+.cup-drop {
+  animation: cup-drop 1.3s ease-in infinite;
+  opacity: 0;
+}
+
+.cup-drop.d2 {
+  animation-delay: 0.43s;
+}
+
+.cup-drop.d3 {
+  animation-delay: 0.86s;
+}
+
+@keyframes cup-drop {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(58px);
+    opacity: 0;
+  }
+}
+
+.cup-water {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: cup-fill 4s ease-in-out infinite;
+}
+
+@keyframes cup-fill {
+  0% {
+    transform: scaleY(0.05);
+  }
+  85%,
+  100% {
+    transform: scaleY(0.75);
+  }
+}
+
+.cup-timer-hand {
+  transform-box: view-box;
+  transform-origin: 175px 88px;
+  animation: cup-hand 4s linear infinite;
+}
+
+@keyframes cup-hand {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cup-timer-ring {
+  animation: cup-ring 4s linear infinite;
+}
+
+@keyframes cup-ring {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
 .measure-result {
   display: flex;
   flex-wrap: wrap;
@@ -1492,7 +1572,11 @@ details.card[open] > summary::after {
   .drip,
   .flow,
   .today-badge,
-  .sprout {
+  .sprout,
+  .cup-drop,
+  .cup-water,
+  .cup-timer-hand,
+  .cup-timer-ring {
     animation: none;
   }
 }

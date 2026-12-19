@@ -2,11 +2,9 @@ import { useState } from 'react'
 import { formatNumber, t } from '../i18n/index.js'
 import { CROPS, getCrop } from '../lib/crops.js'
 import { LIWA } from '../lib/forecast.js'
+import { DRIPPER_SIZES, dripperSizeFromCupTest } from '../lib/waterEngine.js'
 import NumberField from './NumberField.jsx'
 import { PinIcon } from './Illustrations.jsx'
-
-/** Common dripper sizes, offered as quick buttons. */
-const COMMON_DRIPPER_LPH = [2, 4, 8]
 
 /** Say why location failed: 1 blocked, 2 not found, 3 too slow. */
 function geoMessage(err) {
@@ -190,7 +188,7 @@ export default function Setup({ settings, onSave }) {
             error={errors.dripperLph}
           />
           <div className="choice-row quick-flow" role="group" aria-label={t('setup.dripperFlow')}>
-            {COMMON_DRIPPER_LPH.map((lph) => (
+            {DRIPPER_SIZES.map((lph) => (
               <button
                 key={lph}
                 type="button"
@@ -304,16 +302,16 @@ export default function Setup({ settings, onSave }) {
 }
 
 /**
- * Bucket test for farmers who can't read the dripper: water caught from one
- * dripper in 1 minute (ml) × 60 ÷ 1000 = litres per hour.
+ * Cup test for farmers who can't read the dripper: water caught from one
+ * dripper in 1 minute, rounded to the closest common size (2, 4 or 8 L/h).
  */
 function MeasureFlow({ onUse }) {
   const [ml, setMl] = useState('')
-  const n = Number(ml)
-  const lph = ml.trim() !== '' && Number.isFinite(n) && n > 0 ? Math.round((n * 60) / 100) / 10 : null
+  const lph = ml.trim() === '' ? null : dripperSizeFromCupTest(Number(ml))
   return (
     <details className="measure">
       <summary>{t('setup.measure.title')}</summary>
+      <CupTestAnimation />
       <p className="field-hint">{t('setup.measure.steps')}</p>
       <NumberField
         label={t('setup.measure.ml')}
@@ -326,12 +324,48 @@ function MeasureFlow({ onUse }) {
       />
       {lph !== null && (
         <div className="measure-result">
-          <span>{t('setup.measure.result', { lph: formatNumber(lph, 1) })}</span>
+          <span>{t('setup.measure.result', { lph: formatNumber(lph) })}</span>
           <button type="button" className="btn btn-secondary" onClick={() => onUse(lph)}>
-            {t('setup.measure.use', { lph: formatNumber(lph, 1) })}
+            {t('setup.measure.use', { lph: formatNumber(lph) })}
           </button>
         </div>
       )}
     </details>
+  )
+}
+
+/** A dripper filling a cup while a 1-minute timer goes round. */
+function CupTestAnimation() {
+  return (
+    <svg className="cup-test" viewBox="0 0 220 130" aria-hidden="true">
+      {/* drip line and dripper */}
+      <rect x="10" y="14" width="150" height="10" rx="5" fill="#2b2a3f" />
+      <rect x="78" y="22" width="14" height="10" rx="3" fill="#7c3f3f" />
+      {/* falling drops */}
+      <g fill="#7dd3fc">
+        <path className="cup-drop" d="M85 36 q-4 6 0 9 q4 -3 0 -9z" />
+        <path className="cup-drop d2" d="M85 36 q-4 6 0 9 q4 -3 0 -9z" />
+        <path className="cup-drop d3" d="M85 36 q-4 6 0 9 q4 -3 0 -9z" />
+      </g>
+      {/* cup with rising water */}
+      <defs>
+        <clipPath id="cup-inside">
+          <path d="M62 72 L108 72 L103 118 L67 118 Z" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#cup-inside)">
+        <rect className="cup-water" x="60" y="72" width="50" height="46" fill="#38bdf8" opacity="0.8" />
+      </g>
+      <path d="M60 70 L110 70 L104 120 L66 120 Z" fill="none" stroke="#f7f2ea" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M71 80 L71 110" stroke="#f7f2ea" strokeWidth="1.5" opacity="0.4" />
+      {/* 1-minute timer */}
+      <circle cx="175" cy="88" r="24" fill="#16162b" stroke="rgba(134, 239, 172, 0.2)" strokeWidth="3" />
+      <circle className="cup-timer-ring" cx="175" cy="88" r="24" fill="none" stroke="#4ade80" strokeWidth="3" pathLength="100" strokeDasharray="100" transform="rotate(-90 175 88)" />
+      <line className="cup-timer-hand" x1="175" y1="88" x2="175" y2="70" stroke="#f7f2ea" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="175" cy="88" r="3" fill="#f7f2ea" />
+      <text x="175" y="126" textAnchor="middle" fill="#f7f2ea" fontSize="12" fontWeight="800">
+        {t('setup.measure.timer')}
+      </text>
+    </svg>
   )
 }

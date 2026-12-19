@@ -182,3 +182,20 @@ export function roundMinutes(minutes) {
   if (minutes > 0 && minutes < 1) return 1
   return Math.round(minutes)
 }
+
+/** Common dripper sizes, litres/hour. */
+export const DRIPPER_SIZES = [2, 4, 8]
+
+/**
+ * Turn a cup test into a dripper size: water caught in 1 minute (ml) × 60 ÷ 1000
+ * gives litres/hour, then pick the closest common size (2, 4 or 8 L/h).
+ * @param {number} mlPerMinute
+ * @returns {number|null}
+ */
+export function dripperSizeFromCupTest(mlPerMinute) {
+  if (!isPositive(mlPerMinute)) return null
+  const lph = (mlPerMinute * 60) / 1000
+  return DRIPPER_SIZES.reduce((best, size) =>
+    Math.abs(size - lph) < Math.abs(best - lph) ? size : best,
+  )
+}

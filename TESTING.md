@@ -54,5 +54,6 @@ Testers are described by role only. Both agreed to share their answers and photo
 
 - **Added "Can't read it? Measure it"** to the setup screen (after Milestone 3).
   Our testers water "until the soil is wet" and did not know their dripper
-  flow, so the app now guides a 1-minute cup test: catch the water from one
-  dripper, type the millilitres, and the app works out the flow in L/h.
+  flow, so the app now shows a 1-minute cup test, with a short animation:
+  catch the water from one dripper, type the millilitres, and the app picks
+  the closest dripper size (2, 4 or 8 L/h).

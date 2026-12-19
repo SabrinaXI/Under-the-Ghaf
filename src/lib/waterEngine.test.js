@@ -3,6 +3,7 @@ import { CROPS } from './crops.js'
 import {
   average,
   dailyPlan,
+  dripperSizeFromCupTest,
   explainToday,
   litresForMinutes,
   litresPerPlant,
@@ -155,5 +156,22 @@ describe('roundMinutes', () => {
     expect(roundMinutes(0.3)).toBe(1)
     expect(roundMinutes(0)).toBe(0)
     expect(roundMinutes(null)).toBeNull()
+  })
+})
+
+describe('dripperSizeFromCupTest', () => {
+  it('picks the closest of 2, 4 or 8 L/h', () => {
+    expect(dripperSizeFromCupTest(6)).toBe(2) // 0.36 L/h
+    expect(dripperSizeFromCupTest(33)).toBe(2) // 1.98 L/h
+    expect(dripperSizeFromCupTest(67)).toBe(4) // 4.02 L/h
+    expect(dripperSizeFromCupTest(90)).toBe(4) // 5.4 L/h
+    expect(dripperSizeFromCupTest(110)).toBe(8) // 6.6 L/h
+    expect(dripperSizeFromCupTest(500)).toBe(8) // 30 L/h
+  })
+
+  it('rejects empty, zero or negative amounts', () => {
+    expect(dripperSizeFromCupTest(0)).toBeNull()
+    expect(dripperSizeFromCupTest(-5)).toBeNull()
+    expect(dripperSizeFromCupTest(NaN)).toBeNull()
   })
 })
